@@ -242,10 +242,6 @@ skills:
               icon-src: "/assets/brands/dotnet.svg"
               level: 3
               desc: C#, ASP.NET
-            - name: Blazor
-              icon-src: "/assets/brands/blazor.svg"
-              level: 3
-              desc: C#, Server
             - name: Flask
               icon-src: "/assets/brands/flask.png"
               level: 2
@@ -438,7 +434,6 @@ skills:
           type: rated
           items:
             - name: llama.cpp
-              icon-src: "/assets/brands/llamacpp.svg"
               level: 3
               desc: Qwen, Muse
 
