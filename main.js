@@ -36,6 +36,16 @@ try {
     ? `<img class="${className}" src="${src}" alt="${alt}" data-icon />`
     : iconPlaceholderHTML(className);
 
+  // A bus protocol or an installer has no brand mark to borrow. Initials read as
+  // deliberate where the placeholder glyph reads as an image that failed to load.
+  const initialsHTML = (name, className) => `
+    <span class="${className.replace(/\bbg-\S+/g, '').trim()} bg-base-200 flex items-center justify-center text-[0.625rem] font-semibold">${name.replace(/[^a-z0-9]/gi, '').slice(0, 3).toUpperCase()}</span>
+  `;
+
+  const skillIconHTML = (item, className) => item['icon-src']
+    ? iconHTML(item['icon-src'], className, `${item.name} icon`)
+    : initialsHTML(item.name, className);
+
   document.addEventListener('error', (event) => {
     const image = event.target;
 
@@ -188,15 +198,34 @@ try {
 
     let subcategoriesHTML = '';
 
+    // An icon-only group is a heading over a mark or two, so a run of them shares
+    // one line instead of each taking a row. They stay separate groups with their
+    // own headings; only the line is shared.
+    let iconOnlyRun = [];
+
+    const flushIconOnlyRun = () => {
+      if (!iconOnlyRun.length) return;
+
+      subcategoriesHTML += `
+        <div class="flex flex-wrap gap-x-8">
+          ${iconOnlyRun.map(group => `<div>${group}</div>`).join('')}
+        </div>
+      `;
+
+      iconOnlyRun = [];
+    };
+
     skillCategoryContent.forEach(subcategory => {
       const subcategoryType = Object.keys(subcategory)[0];
       const subcategoryData = subcategory[subcategoryType];
 
       const isRated = subcategoryData.type === 'rated';
-
-      subcategoriesHTML += `<h3 class="font-medium capitalize">${subcategoryType}</h3>`;
+      const headingHTML = `<h3 class="font-medium capitalize">${subcategoryType}</h3>`;
 
       if (isRated) {
+        flushIconOnlyRun();
+
+        subcategoriesHTML += headingHTML;
         subcategoriesHTML += `<ul>`;
 
         subcategoryData.items.forEach(item => {
@@ -228,7 +257,7 @@ try {
 
           subcategoriesHTML += `
             <li class="flex items-center gap-3 pb-2">
-              ${iconHTML(item['icon-src'], 'size-10 min-w-10 object-contain rounded bg-white p-1', `${item.name} icon`)}
+              ${skillIconHTML(item, 'size-10 min-w-10 object-contain rounded bg-white p-1')}
               <div class="w-full">
                 <div class="flex justify-between gap-2">
                   <span class="font-medium">${item.name}</span>
@@ -248,22 +277,20 @@ try {
 
         subcategoriesHTML += `</ul>`;
       } else {
-        subcategoriesHTML += `<ul class="flex flex-wrap gap-3 py-2">`;
+        const itemsHTML = subcategoryData.items.map(item => `
+          <li class="tooltip" data-tip="${item.name}">
+            ${skillIconHTML(item, 'size-10 min-w-10 object-contain rounded bg-white p-1')}
+          </li>
+        `).join('');
 
-        subcategoryData.items.forEach(item => {
-          subcategoriesHTML += `
-            <li class="tooltip" data-tip="${item.name}">
-              ${iconHTML(item['icon-src'], 'size-10 min-w-10 object-contain rounded bg-white p-1', `${item.name} icon`)}
-            </li>
-          `;
-        });
-
-        subcategoriesHTML += `</ul>`;
+        iconOnlyRun.push(`${headingHTML}<ul class="flex flex-wrap gap-3 py-2">${itemsHTML}</ul>`);
       }
     });
 
+    flushIconOnlyRun();
+
     const skillCategoryHTML = `
-      <div class="carousel-item lg:w-full">
+      <div class="carousel-item lg:mb-4 lg:block lg:w-full lg:break-inside-avoid">
         <div class="card card-sm bg-base-100 w-80 shadow-sm lg:w-full">
           <div class="card-body">
             <h2 class="card-title">${skillCategoryName}</h2>
