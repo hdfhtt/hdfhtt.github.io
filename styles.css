@@ -2,3 +2,26 @@
 @plugin "daisyui" {
     themes: light --default, night --prefersdark;
 }
+
+/* daisyUI dims image-full cards with a flat brightness(28%) on the image itself,
+   which ignores the theme and buries the artwork. Lift it, and carry the contrast
+   the card-body text needs in a gradient instead. */
+.card.image-full > figure {
+    position: relative;
+}
+
+.card.image-full > figure img {
+    filter: brightness(65%);
+}
+
+.card.image-full > figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        oklch(0% 0 0 / 70%) 0%,
+        oklch(0% 0 0 / 45%) 55%,
+        oklch(0% 0 0 / 35%) 100%
+    );
+}
