@@ -133,7 +133,7 @@ projects:
   # - project-n
 
 timeline:
-  - year: Present
+  - year: 2025 – Present
     content: Android Developer
     details: "VigTech Labs Sdn Bhd"
   - year: 2025
@@ -183,6 +183,21 @@ skills:
               level: 5
               desc: Java, Kotlin
               used-in: [SkinMnemonist]
+      - machine learning:
+          type: rated
+          items:
+            - name: CameraX
+              icon-src: "/assets/brands/android.svg"
+              level: 4
+              desc: Kotlin
+            - name: ML Kit
+              icon-src: "/assets/brands/google.svg"
+              level: 4
+              desc: Face detection
+            - name: TensorFlow Lite
+              icon-src: "/assets/brands/tensorflow.svg"
+              level: 3
+              desc: Embeddings, classification
       - design:
           type: rated
           items:
@@ -223,6 +238,14 @@ skills:
               level: 5
               desc: JavaScript
               used-in: [Minecraft with 329]
+            - name: .NET
+              icon-src: "/assets/brands/dotnet.svg"
+              level: 3
+              desc: C#, ASP.NET
+            - name: Blazor
+              icon-src: "/assets/brands/blazor.svg"
+              level: 3
+              desc: C#, Server
             - name: Flask
               icon-src: "/assets/brands/flask.png"
               level: 2
@@ -241,6 +264,36 @@ skills:
           items:
             - name: npm
               icon-src: "/assets/brands/npm.svg"
+
+  - name: Databases
+    content:
+      - relational:
+          type: rated
+          items:
+            - name: SQLite
+              icon-src: "/assets/brands/sqlite.svg"
+              level: 5
+              desc: Android, Room
+            - name: PostgreSQL
+              icon-src: "/assets/brands/postgresql.svg"
+              level: 3
+              desc: Babelfish
+            - name: SQL Server
+              icon-src: "/assets/brands/mssql.svg"
+              level: 3
+              desc: T-SQL
+            - name: MySQL
+              icon-src: "/assets/brands/mysql.svg"
+              level: 3
+              desc: ""
+      - document:
+          type: rated
+          items:
+            - name: MongoDB
+              icon-src: "/assets/brands/mongodb.svg"
+              level: 2
+              desc: ""
+              used-in: [KProject.GIS]
 
   - name: Data Science & ML
     content:
@@ -339,6 +392,15 @@ skills:
               level: 3
               desc: GATT
               used-in: [SmartLube 2]
+      - protocols:
+          type: rated
+          items:
+            - name: MDB
+              level: 4
+              desc: Multi-Drop Bus
+            - name: Serial (RS-232)
+              level: 4
+              desc: Controller boards
 
   - name: Cloud & DevOps
     content:
@@ -358,10 +420,35 @@ skills:
               level: 2
               desc: ""
               used-in: [Minecraft with 329]
+      - automation:
+          items:
+            - name: GitHub Actions
+              icon-src: "/assets/brands/github.svg"
+
+  - name: AI-Assisted Development
+    content:
+      - workflow:
+          type: rated
+          items:
+            - name: OpenCode
+              icon-src: "/assets/brands/opencode.svg"
+              level: 5
+              desc: Claude models
+      - local inference:
+          type: rated
+          items:
+            - name: llama.cpp
+              icon-src: "/assets/brands/llamacpp.svg"
+              level: 3
+              desc: Qwen, Muse
 
 tooling:
   - name: Git
     icon-src: "/assets/brands/git.svg"
   - name: Visual Studio Code
     icon-src: "/assets/brands/vscode.svg"
+  - name: OpenCode
+    icon-src: "/assets/brands/opencode.svg"
+  - name: GitHub
+    icon-src: "/assets/brands/github.svg"
 
