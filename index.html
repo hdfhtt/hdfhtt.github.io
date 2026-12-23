@@ -7,6 +7,7 @@
   <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
   <link href="/styles.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..800&display=swap" rel="stylesheet" />
   <script>
     (() => {
       const stored = localStorage.getItem('theme');
@@ -20,15 +21,20 @@
     <div class="navbar-start">
       <a class="btn btn-ghost text-xl" href="/">
         <span class="text-primary material-symbols-rounded">code</span>
-        hdfhtt
+        <span id="brand-name">hdfhtt</span>
       </a>
     </div>
     <div class="navbar-end">
-      <label class="btn btn-ghost btn-circle swap swap-rotate">
-        <input id="theme-toggle" type="checkbox" aria-label="Toggle dark mode" />
-        <span class="swap-off material-symbols-rounded">light_mode</span>
-        <span class="swap-on material-symbols-rounded">dark_mode</span>
-      </label>
+      <div class="dropdown dropdown-end">
+        <div class="btn btn-ghost btn-circle" tabindex="0" role="button" aria-label="Select theme">
+          <span id="theme-icon" class="material-symbols-rounded">palette</span>
+        </div>
+        <ul id="theme-menu" class="dropdown-content menu bg-base-100 rounded-box mt-2 w-40 p-2 shadow-sm" tabindex="0">
+          <li><button data-theme-value="light"><span class="material-symbols-rounded">light_mode</span>Light</button></li>
+          <li><button data-theme-value="night"><span class="material-symbols-rounded">dark_mode</span>Night</button></li>
+          <li><button data-theme-value="vi"><span class="material-symbols-rounded">palette</span>VI</button></li>
+        </ul>
+      </div>
     </div>
   </div>
 

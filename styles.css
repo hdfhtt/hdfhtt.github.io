@@ -1,6 +1,50 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-    themes: light --default, night --prefersdark;
+    themes: light, night;
+}
+
+/* Vice City at dusk: a deep purple base under a magenta-to-amber sunset, with cyan
+   holding the cool end of the neon. It carries both markers, so it is what anyone
+   lands on regardless of their system preference; light and night stay selectable
+   and render exactly as they did. */
+@plugin "daisyui/theme" {
+    name: "vi";
+    default: true;
+    prefersdark: true;
+    color-scheme: dark;
+
+    --color-base-100: oklch(21% 0.048 303);
+    --color-base-200: oklch(17.5% 0.045 303);
+    --color-base-300: oklch(14% 0.042 303);
+    --color-base-content: oklch(93% 0.018 330);
+
+    --color-primary: oklch(68% 0.235 350);
+    --color-primary-content: oklch(16% 0.05 350);
+    --color-secondary: oklch(78% 0.165 62);
+    --color-secondary-content: oklch(20% 0.06 62);
+    --color-accent: oklch(80% 0.13 196);
+    --color-accent-content: oklch(18% 0.04 196);
+
+    --color-neutral: oklch(26% 0.055 303);
+    --color-neutral-content: oklch(92% 0.015 330);
+
+    --color-info: oklch(76% 0.13 232);
+    --color-info-content: oklch(16% 0.03 232);
+    --color-success: oklch(80% 0.14 165);
+    --color-success-content: oklch(16% 0.03 165);
+    --color-warning: oklch(84% 0.15 85);
+    --color-warning-content: oklch(18% 0.04 85);
+    --color-error: oklch(70% 0.2 18);
+    --color-error-content: oklch(16% 0.04 18);
+
+    --radius-selector: 2rem;
+    --radius-field: 0.5rem;
+    --radius-box: 1.25rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 1;
+    --noise: 0;
 }
 
 /* daisyUI dims image-full cards with a flat brightness(28%) on the image itself,
@@ -33,4 +77,130 @@
    last bit of contrast rides on the glyphs themselves rather than the backdrop. */
 .card.image-full > .card-body {
     text-shadow: 0 1px 3px oklch(0% 0 0 / 55%);
+}
+
+/* VI ————————————————————————————————————————————————————————————————————————
+   Everything below is scoped to the theme, so light and night keep the plain
+   daisyUI surfaces while VI gets the sunset, the neon and the condensed type. */
+
+[data-theme="vi"] {
+    --font-display: "Big Shoulders Display", ui-sans-serif, system-ui, sans-serif;
+    --vi-edge: oklch(70% 0.2 350 / 30%);
+}
+
+/* A fixed wash keeps the sunset behind the page rather than behind each panel, so
+   scrolling moves the content across it instead of repeating the gradient. daisyUI
+   paints base-100 on the root element, so the wash belongs there too — on body it
+   would stop at the content box instead of filling the canvas. */
+html[data-theme="vi"] {
+    background-image: linear-gradient(
+        to bottom,
+        oklch(27% 0.07 322) 0%,
+        oklch(21% 0.048 303) 45%
+    );
+    background-attachment: fixed;
+}
+
+/* Material Symbols resolve their glyphs from ligatures in the text itself, so the
+   uppercase heading treatment has to stop at the icon spans. The icon class sets
+   its own font-family and text-transform, which beats inheritance on its own. */
+[data-theme="vi"] :is(h1, .card-title, .collapse-title, #brand-name) {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.015em;
+}
+
+[data-theme="vi"] .collapse-title {
+    font-size: 1.75rem;
+}
+
+/* Clipping a gradient to text spreads it across the whole box, so these shrink to
+   their content — otherwise a short name only shows the magenta end. */
+[data-theme="vi"] :is(#profile-name, #brand-name) {
+    display: inline-block;
+    background-image: linear-gradient(100deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+[data-theme="vi"] #profile-name {
+    font-size: 2.75rem;
+    line-height: 1.1;
+}
+
+[data-theme="vi"] #brand-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+[data-theme="vi"] .navbar {
+    background-color: oklch(21% 0.048 303 / 75%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--vi-edge);
+}
+
+[data-theme="vi"] .navbar-start .material-symbols-rounded {
+    filter: drop-shadow(0 0 0.5rem oklch(68% 0.235 350 / 60%));
+}
+
+[data-theme="vi"] .hero {
+    background-image:
+        radial-gradient(120% 140% at 12% 115%, oklch(70% 0.22 350 / 55%) 0%, transparent 62%),
+        radial-gradient(100% 120% at 88% -15%, oklch(80% 0.16 62 / 45%) 0%, transparent 58%);
+    border: 1px solid var(--vi-edge);
+}
+
+/* Tailwind's ring utility is itself a box-shadow, so the glow goes on the wrapper
+   as a drop-shadow instead of competing for the same property. */
+[data-theme="vi"] .avatar {
+    filter: drop-shadow(0 0 1.25rem oklch(68% 0.235 350 / 45%));
+}
+
+[data-theme="vi"] .collapse,
+[data-theme="vi"] .card {
+    border: 1px solid var(--vi-edge);
+}
+
+[data-theme="vi"] .card.image-full {
+    box-shadow: 0 10px 30px oklch(12% 0.04 303 / 60%);
+}
+
+[data-theme="vi"] .card.image-full > figure::after {
+    background: linear-gradient(
+        to top,
+        oklch(16% 0.055 303 / 70%) 0%,
+        oklch(22% 0.08 330 / 42%) 55%,
+        oklch(32% 0.1 62 / 22%) 100%
+    );
+}
+
+[data-theme="vi"] :is(.btn-primary, .btn-secondary):not(.btn-soft, .btn-ghost, .btn-disabled) {
+    background-image: linear-gradient(100deg, var(--color-primary), var(--color-secondary));
+    border-color: transparent;
+    color: oklch(16% 0.05 350);
+}
+
+[data-theme="vi"] [data-level-bar].bg-primary {
+    background-image: linear-gradient(90deg, var(--color-primary), oklch(74% 0.2 20));
+}
+
+[data-theme="vi"] [data-level-bar].bg-secondary {
+    background-image: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    box-shadow: 0 0 0.625rem oklch(78% 0.165 62 / 45%);
+}
+
+/* Every gap in the timeline is two separate hr elements, so one gradient per hr
+   restarts the ramp and bands the line. daisyUI already orders them as first and
+   last child of each entry, so mirroring the direction between the two halves
+   lands the same colour on both sides of each join and the ramp runs unbroken
+   from top to bottom. */
+[data-theme="vi"] .timeline hr:last-child {
+    background-image: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
+}
+
+[data-theme="vi"] .timeline hr:first-child {
+    background-image: linear-gradient(to bottom, var(--color-secondary), var(--color-primary));
 }

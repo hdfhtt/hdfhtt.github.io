@@ -2,27 +2,49 @@ import content from './content.yaml';
 
 try {
   // Theme
-  const themeToggle = document.getElementById('theme-toggle');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+  // Three themes rather than a dark switch, so the control lists them instead of
+  // flipping between two. The trigger wears the active theme's glyph.
+  const themeMenu = document.getElementById('theme-menu');
+  const themeIcon = document.getElementById('theme-icon');
 
-  if (themeToggle) {
-    const activeTheme = () => document.documentElement.dataset.theme
-      || (prefersDark.matches ? 'night' : 'light');
+  const themeIcons = {
+    light: 'light_mode',
+    night: 'dark_mode',
+    vi: 'palette',
+  };
 
-    themeToggle.checked = activeTheme() === 'night';
+  // VI carries daisyUI's default and prefersdark markers, so an unset data-theme
+  // means VI for everyone rather than a light or dark guess from the OS.
+  const defaultTheme = 'vi';
 
-    themeToggle.addEventListener('change', () => {
-      const theme = themeToggle.checked ? 'night' : 'light';
+  if (themeMenu && themeIcon) {
+    const activeTheme = () => document.documentElement.dataset.theme || defaultTheme;
 
-      document.documentElement.dataset.theme = theme;
-      localStorage.setItem('theme', theme);
+    const syncTheme = () => {
+      const theme = activeTheme();
+
+      themeIcon.textContent = themeIcons[theme] ?? themeIcons.light;
+
+      themeMenu.querySelectorAll('[data-theme-value]').forEach(option => {
+        option.classList.toggle('menu-active', option.dataset.themeValue === theme);
+      });
+    };
+
+    themeMenu.addEventListener('click', (event) => {
+      const option = event.target.closest('[data-theme-value]');
+
+      if (!option) return;
+
+      document.documentElement.dataset.theme = option.dataset.themeValue;
+      localStorage.setItem('theme', option.dataset.themeValue);
+
+      syncTheme();
+
+      // The dropdown opens on focus, so it only closes once focus leaves it.
+      document.activeElement?.blur();
     });
 
-    prefersDark.addEventListener('change', (event) => {
-      if (localStorage.getItem('theme')) return;
-
-      themeToggle.checked = event.matches;
-    });
+    syncTheme();
   }
 
   // Icons
@@ -106,8 +128,10 @@ try {
       </div>
     `;
 
-    const hrBefore = isFirst ? '' : (index === 1 ? '<hr class="bg-base-300" />' : '<hr class="bg-primary" />');
-    const hrAfter = isFirst ? '<hr class="bg-base-300" />' : (index === timeline.length - 1 ? '' : '<hr class="bg-primary" />');
+    // The gap either side of the current role takes that entry's own accent rather
+    // than base-300, which sat so close to the panel that the line looked broken.
+    const hrBefore = isFirst ? '' : (index === 1 ? '<hr class="bg-secondary" />' : '<hr class="bg-primary" />');
+    const hrAfter = isFirst ? '<hr class="bg-secondary" />' : (index === timeline.length - 1 ? '' : '<hr class="bg-primary" />');
 
     const eventHTML = `
       <li>
@@ -230,7 +254,7 @@ try {
 
         subcategoryData.items.forEach(item => {
           const levelBars = Array.from({ length: 5 }, (_, index) => `
-            <div class="h-2 w-full rounded ${index < item.level ? (item.level === 5 ? 'bg-secondary' : 'bg-primary') : 'bg-base-300'}"></div>
+            <div class="h-2 w-full rounded ${index < item.level ? (item.level === 5 ? 'bg-secondary' : 'bg-primary') : 'bg-base-300'}" data-level-bar></div>
           `).join('');
 
           const usedIn = (item['used-in'] ?? []).filter(name => {
